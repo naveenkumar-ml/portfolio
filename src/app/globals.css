@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+}
+
+:root {
+  --canvas: #f9faff;
+  --surface: #f3f4f8;
+  --surface-elevated: #ffffff;
+  --border-subtle: #e5e7ec;
+  --border-strong: #25282b;
+  --ink: #25282b;
+  --ink-secondary: #5a5d61;
+  --ink-muted: #76797e;
+  --accent: #fdc435;
+  --accent-hover: #eab01e;
+  --accent-ink: #9c6f00;
+  --accent-soft: #fff7df;
+  --accent-border: #f3d78a;
+}
+
+.dark {
+  --canvas: #141618;
+  --surface: #1b1e21;
+  --surface-elevated: #22262a;
+  --border-subtle: #2f3439;
+  --border-strong: #4a5058;
+  --ink: #f4f5f7;
+  --ink-secondary: #b5b9bf;
+  --ink-muted: #8b9097;
+  --accent: #fdc435;
+  --accent-hover: #ffcf54;
+  --accent-ink: #fdc435;
+  --accent-soft: #2a2414;
+  --accent-border: #5a4818;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Smooth organic wave float animation for hero backdrop */
+@keyframes wave-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, 10px, 0) scale(1.03);
+  }
+}
+
+.animate-wave-float {
+  animation: wave-float 11s ease-in-out infinite;
+  transform-origin: center right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-float {
+    animation: none;
+  }
+}
+
+/* Subtle engineering drafting grid for hero background */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
