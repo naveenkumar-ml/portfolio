@@ -25,7 +25,7 @@ export function Achievements() {
                 <h2 className="mt-1 font-serif text-xl font-normal text-ink sm:text-2xl">
                   {ACHIEVEMENTS[0].title}
                 </h2>
-                <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-secondary">
                   {ACHIEVEMENTS[0].summary}
                 </p>
               </div>

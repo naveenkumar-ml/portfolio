@@ -117,8 +117,8 @@ export function SocialLinksRow({
       id: "mail",
       label: "Email",
       sublabel: SOCIAL_LINKS.email,
-      href: `mailto:${SOCIAL_LINKS.email}`,
-      external: false,
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SOCIAL_LINKS.email)}`,
+      external: true,
       icon: <MailLogo className={variant === "compact" ? "h-4 w-4" : "h-5 w-5"} />,
       hoverRing: "hover:border-accent",
       hoverIconBg:

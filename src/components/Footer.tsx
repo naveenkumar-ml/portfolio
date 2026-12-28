@@ -21,18 +21,18 @@ export function Footer() {
                 {SITE_CONFIG.name}
               </span>
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">
               AI Engineer focused on Generative AI, Retrieval-Augmented Generation,
               and Agentic AI workflows. Based in {SOCIAL_LINKS.location}.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-secondary md:max-w-xs md:justify-end">
+          <div className="grid grid-cols-2 gap-x-12 gap-y-2.5 text-base text-ink-secondary sm:gap-x-16">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={`/${item.href}`}
-                className="transition-colors hover:text-ink"
+                className="transition-colors hover:text-accent-ink"
               >
                 {item.label}
               </Link>
@@ -42,7 +42,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-ink-muted">
-            © {year} {SITE_CONFIG.name}. Built with Next.js, TypeScript &amp; Tailwind CSS.
+            © {year} {SITE_CONFIG.name}.
           </p>
 
           <SocialLinksRow variant="compact" />

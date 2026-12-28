@@ -39,7 +39,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "genai",
     label: "Generative AI & LLMs",
     icon: Sparkles,
-    positionClass: "top-[6%] -left-6 sm:-left-10 lg:-left-14",
+    positionClass: "top-[4%] -left-2 sm:top-[6%] sm:-left-10 lg:-left-14",
     delay: 0.35,
     floatY: -5,
     floatDuration: 4.8,
@@ -48,7 +48,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "agentic",
     label: "Agentic AI - LangGraph",
     icon: Workflow,
-    positionClass: "top-[42%] -left-8 sm:-left-12 lg:-left-16",
+    positionClass: "top-[38%] -left-3 sm:top-[42%] sm:-left-12 lg:-left-16",
     delay: 0.45,
     floatY: 6,
     floatDuration: 5.4,
@@ -57,7 +57,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "rag",
     label: "RAG - LangChain",
     icon: Layers,
-    positionClass: "top-[30%] -right-4 sm:-right-8 lg:-right-10",
+    positionClass: "top-[24%] -right-2 sm:top-[30%] sm:-right-8 lg:-right-10",
     delay: 0.4,
     floatY: -6,
     floatDuration: 5.1,
@@ -66,7 +66,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "backend",
     label: "Backend - FastAPI & React",
     icon: Server,
-    positionClass: "top-[58%] -right-6 sm:-right-10 lg:-right-14",
+    positionClass: "top-[58%] -right-3 sm:-right-10 lg:-right-14",
     delay: 0.5,
     floatY: 5,
     floatDuration: 4.6,
@@ -75,7 +75,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "databases",
     label: "Databases - Supabase",
     icon: Database,
-    positionClass: "bottom-[10%] -left-4 sm:-left-8 lg:-left-12",
+    positionClass: "bottom-[14%] -left-2 sm:bottom-[10%] sm:-left-8 lg:-left-12",
     delay: 0.55,
     floatY: -4,
     floatDuration: 5.6,
@@ -84,7 +84,7 @@ const LEFT_AND_AROUND_BADGES: FloatingBadge[] = [
     id: "deployment",
     label: "Deployment - Docker & Vercel",
     icon: Cloud,
-    positionClass: "-bottom-3 right-0 sm:right-2 lg:-right-6",
+    positionClass: "-bottom-3 -right-1 sm:right-2 lg:-right-6",
     delay: 0.6,
     floatY: 5,
     floatDuration: 4.9,
@@ -221,7 +221,7 @@ export function Hero() {
               {...reveal(0.24)}
               className="flex justify-center lg:col-span-6 lg:justify-end xl:col-span-5"
             >
-              <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:mr-10 lg:max-w-[400px]">
+              <div className="relative mx-auto mt-4 w-full max-w-[300px] sm:mt-0 sm:max-w-[390px] lg:mr-10 lg:max-w-[400px]">
                 {/* Rounded rectangle avatar frame */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border-4 border-white/90 bg-[#FFFBF2] shadow-[0_24px_60px_rgba(37,40,43,0.20)] dark:border-white/15 dark:bg-[#1e2023]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -232,7 +232,7 @@ export function Hero() {
                   />
                 </div>
 
-                {/* Top-right speech bubble */}
+                {/* Top-right speech bubble (floating on all screen sizes) */}
                 <motion.a
                   href="#contact"
                   initial={
@@ -257,7 +257,7 @@ export function Hero() {
                           },
                         }
                   }
-                  className="absolute -top-4 -right-2 z-20 hidden rounded-2xl border border-[#25282b]/10 bg-white px-4 py-2.5 text-[13px] font-semibold text-[#1A1A1A] shadow-[0_10px_28px_rgba(26,26,26,0.14)] transition-transform hover:scale-105 sm:flex sm:items-center sm:gap-1.5 lg:-right-8"
+                  className="absolute -top-4 -right-2 z-20 inline-flex items-center gap-1 rounded-2xl border border-[#25282b]/10 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-[#1A1A1A] shadow-[0_10px_28px_rgba(26,26,26,0.14)] transition-transform hover:scale-105 sm:gap-1.5 sm:px-4 sm:py-2.5 sm:text-[13px] lg:-right-8"
                 >
                   <span>Hi, ask me anything</span>
                   <span aria-hidden="true">👋</span>
@@ -268,7 +268,7 @@ export function Hero() {
                   />
                 </motion.a>
 
-                {/* Floating white rounded pill badges (desktop/tablet absolute positioning) */}
+                {/* Floating white rounded pill badges (all screen sizes) */}
                 {LEFT_AND_AROUND_BADGES.map((badge) => {
                   const Icon = badge.icon;
                   return (
@@ -306,37 +306,15 @@ export function Hero() {
                               },
                             }
                       }
-                      className={`absolute z-20 hidden items-center gap-2 whitespace-nowrap rounded-full border border-[#25282b]/10 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#1A1A1A] shadow-[0_10px_28px_rgba(26,26,26,0.13)] transition-transform hover:scale-105 sm:inline-flex ${badge.positionClass}`}
+                      className={`absolute z-20 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#25282b]/10 bg-white px-2.5 py-1 text-[9.5px] font-semibold text-[#1A1A1A] shadow-[0_8px_22px_rgba(26,26,26,0.14)] transition-transform hover:scale-105 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-[12px] sm:shadow-[0_10px_28px_rgba(26,26,26,0.13)] ${badge.positionClass}`}
                     >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDC435]/25 text-[#9C6F00]">
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FDC435]/25 text-[#9C6F00] sm:h-6 sm:w-6">
+                        <Icon className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       </span>
                       <span>{badge.label}</span>
                     </motion.div>
                   );
                 })}
-
-                {/* Compact mobile badge grid below portrait */}
-                <div className="mt-5 flex flex-wrap justify-center gap-2 sm:hidden">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#25282b]/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1A1A1A] shadow-sm">
-                    <span>Hi, ask me anything 👋</span>
-                  </span>
-                  {LEFT_AND_AROUND_BADGES.map((badge) => {
-                    const Icon = badge.icon;
-                    return (
-                      <span
-                        key={badge.id}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#25282b]/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1A1A1A] shadow-sm"
-                      >
-                        <Icon
-                          className="h-3 w-3 text-[#9C6F00]"
-                          aria-hidden="true"
-                        />
-                        <span>{badge.label}</span>
-                      </span>
-                    );
-                  })}
-                </div>
               </div>
             </motion.div>
           </div>

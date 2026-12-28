@@ -121,28 +121,28 @@ function ProjectSlideCard({ project }: { project: ProjectItem }) {
               {project.title}
             </Link>
           </h3>
-          <p className="mt-1 text-sm font-semibold text-accent-ink">
+          <p className="mt-1 text-base font-semibold text-accent-ink">
             {project.subtitle}
           </p>
 
-          <p className="mt-5 text-sm leading-relaxed text-ink-secondary sm:text-[15.5px]">
+          <p className="mt-5 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
             {project.summary}
           </p>
 
           <div className="mt-5 border-l-2 border-accent pl-4">
-            <div className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+            <div className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
               Problem Solved
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-[13.5px]">
+            <p className="mt-1 text-sm leading-relaxed text-ink-secondary sm:text-[15.5px]">
               {project.problem}
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-1.5">
+          <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded border border-border-subtle bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
+                className="rounded border border-border-subtle bg-surface px-3 py-1 font-mono text-xs text-ink-secondary"
               >
                 {tech}
               </span>
@@ -159,10 +159,10 @@ function ProjectSlideCard({ project }: { project: ProjectItem }) {
           <div className="grid grid-cols-1 gap-3 border-b border-border-subtle pb-5 sm:grid-cols-3">
             {project.highlights.map((item) => (
               <div key={item.label}>
-                <div className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                <div className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
                   {item.label}
                 </div>
-                <div className="mt-1 text-sm font-semibold text-ink">
+                <div className="mt-1 text-[15px] font-semibold text-ink sm:text-base">
                   {item.value}
                 </div>
               </div>
@@ -195,11 +195,11 @@ function ProjectSlideCard({ project }: { project: ProjectItem }) {
               )}
             </div>
 
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-2 text-[13px] leading-snug text-ink-secondary sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 text-[15px] leading-relaxed text-ink-secondary sm:grid-cols-2">
               {project.features.slice(0, 6).map((feature) => (
-                <li key={feature} className="flex items-start gap-2">
+                <li key={feature} className="flex items-start gap-2.5">
                   <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -218,12 +218,12 @@ function ProjectSlideCard({ project }: { project: ProjectItem }) {
                     prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }
                   }
                   transition={{ duration: 0.25, ease: EASE }}
-                  className="mt-2 grid grid-cols-1 gap-x-6 gap-y-2 overflow-hidden text-[13px] leading-snug text-ink-secondary sm:grid-cols-2"
+                  className="mt-2.5 grid grid-cols-1 gap-x-6 gap-y-2.5 overflow-hidden text-[15px] leading-relaxed text-ink-secondary sm:grid-cols-2"
                 >
                   {project.features.slice(6).map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
+                    <li key={feature} className="flex items-start gap-2.5">
                       <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                         aria-hidden="true"
                       />
                       <span>{feature}</span>
@@ -284,7 +284,7 @@ export function Projects() {
       <div className="w-full px-6 lg:px-20">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            index="03"
+            index="04"
             eyebrow="Featured Projects"
             title="Selected AI engineering systems"
             description="Swipe horizontally or use the controls to explore agentic RAG pipelines, multi-agent repository tooling, and real-time computer vision."

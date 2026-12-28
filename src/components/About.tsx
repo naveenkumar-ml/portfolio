@@ -16,7 +16,7 @@ export function About() {
               className="mb-8"
             />
             <Reveal delay={0.08}>
-              <p className="text-base leading-[1.8] text-ink-secondary sm:text-[17px]">
+              <p className="text-[17px] leading-[1.85] text-ink-secondary sm:text-lg">
                 {SITE_CONFIG.aboutBio}
               </p>
             </Reveal>
@@ -34,11 +34,11 @@ export function About() {
             >
               {AREAS_OF_INTEREST.map((interest, idx) => (
                 <StaggerItem key={interest}>
-                  <div className="group flex items-center justify-between py-3 text-sm transition-colors hover:text-accent">
+                  <div className="group flex items-center justify-between py-3.5 text-base transition-colors hover:text-accent">
                     <span className="font-medium text-ink transition-colors group-hover:text-accent">
                       {interest}
                     </span>
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-mono text-xs text-ink-muted">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>

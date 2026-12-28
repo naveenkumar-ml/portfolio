@@ -58,15 +58,15 @@ export function Skills() {
                   </h3>
                 </div>
 
-                <p className="mb-5 text-xs leading-relaxed text-ink-muted">
+                <p className="mb-5 text-sm leading-relaxed text-ink-muted">
                   {category.description}
                 </p>
 
-                <ul className="flex flex-wrap gap-1.5" aria-label={category.title}>
+                <ul className="flex flex-wrap gap-2" aria-label={category.title}>
                   {category.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded border border-border-subtle bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors group-hover:border-border-strong group-hover:text-ink"
+                      className="rounded border border-border-subtle bg-surface-elevated px-3 py-1 font-mono text-xs text-ink-secondary transition-colors group-hover:border-border-strong group-hover:text-ink"
                     >
                       {skill}
                     </li>

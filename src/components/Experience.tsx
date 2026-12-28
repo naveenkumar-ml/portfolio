@@ -72,7 +72,7 @@ export function Experience() {
       <div className="w-full px-6 lg:px-20">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            index="04"
+            index="05"
             eyebrow="Experience"
             title="Internship experience"
             description="Swipe through hands-on engineering roles across machine learning, Django backend development, and business intelligence analytics."
@@ -125,18 +125,18 @@ export function Experience() {
                     : "border-border-subtle bg-surface-elevated/60 hover:border-border-strong hover:bg-surface-elevated"
                 )}
               >
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-mono text-xs text-ink-muted">
                   {exp.duration}
                 </span>
                 <span
                   className={cn(
-                    "mt-1 text-sm font-semibold transition-colors",
+                    "mt-1 text-[15px] font-semibold transition-colors",
                     isActive ? "text-ink" : "text-ink-secondary"
                   )}
                 >
                   {exp.company}
                 </span>
-                <span className="mt-0.5 text-xs text-ink-muted line-clamp-1">
+                <span className="mt-0.5 text-sm text-ink-muted line-clamp-1">
                   {exp.role}
                 </span>
                 {isActive && (
@@ -191,10 +191,10 @@ export function Experience() {
                     <h3 className="mt-2 font-serif text-2xl font-normal text-ink sm:text-3xl">
                       {currentExp.role}
                     </h3>
-                    <p className="mt-1.5 text-base font-semibold text-accent-ink">
+                    <p className="mt-1.5 text-lg font-semibold text-accent-ink">
                       {currentExp.company}
                     </p>
-                    <p className="mt-3 font-mono text-xs text-ink-muted">
+                    <p className="mt-3 font-mono text-sm text-ink-muted">
                       {currentExp.duration}
                     </p>
                   </div>
@@ -205,11 +205,11 @@ export function Experience() {
                       <h4 className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
                         Key Responsibilities
                       </h4>
-                      <ul className="mt-4 space-y-3 text-base leading-relaxed text-ink-secondary">
+                      <ul className="mt-4 space-y-3.5 text-[17px] leading-relaxed text-ink-secondary sm:text-lg">
                         {currentExp.responsibilities.map((item) => (
                           <li key={item} className="flex items-start gap-3">
                             <span
-                              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                              className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                               aria-hidden="true"
                             />
                             <span>{item}</span>
@@ -219,14 +219,14 @@ export function Experience() {
                     </div>
 
                     <div className="border-t border-border-subtle pt-5">
-                      <h4 className="mb-3 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                      <h4 className="mb-3 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
                         Technologies &amp; Focus
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {currentExp.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded border border-border-subtle bg-surface px-3 py-1 font-mono text-xs text-ink-secondary"
+                            className="rounded border border-border-subtle bg-surface px-3.5 py-1.5 font-mono text-xs text-ink-secondary sm:text-[13px]"
                           >
                             {tech}
                           </span>

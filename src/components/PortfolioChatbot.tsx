@@ -11,10 +11,40 @@ interface ChatMessage {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What projects has he built?",
-  "What is his experience with LangGraph?",
-  "How can I contact him?",
+  "What projects have you built?",
+  "What is your experience with LangGraph?",
+  "How can I contact you?",
 ] as const;
+
+/**
+ * Strips raw markdown asterisks (*) and renders short "Heading:" labels cleanly in bold.
+ */
+function FormattedReply({ text }: { text: string }) {
+  const lines = text.replace(/\*/g, "").split("\n");
+
+  return (
+    <div className="space-y-1.5">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return null;
+
+        // Bold short heading lines like "Projects:" or "LangGraph Experience: ..."
+        const headingMatch = line.match(/^([A-Za-z][A-Za-z0-9 &/–-]{1,36}:)(?:\s*(.*))?$/);
+        if (headingMatch) {
+          const [, heading, rest] = headingMatch;
+          return (
+            <p key={idx}>
+              <strong className="font-bold text-ink">{heading}</strong>
+              {rest ? ` ${rest}` : null}
+            </p>
+          );
+        }
+
+        return <p key={idx}>{line}</p>;
+      })}
+    </div>
+  );
+}
 
 function createId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -225,7 +255,7 @@ export function PortfolioChatbot() {
                 Ask about my work
               </h2>
               <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                Portfolio Assistant
+                Naveenkumar Adanapattu
               </p>
             </div>
             <button
@@ -246,8 +276,8 @@ export function PortfolioChatbot() {
             {messages.length === 0 && (
               <div className="space-y-4">
                 <p className="text-sm leading-relaxed text-ink-secondary">
-                  Ask anything about Naveenkumar&apos;s projects, skills,
-                  internships, education, certifications, or how to reach him.
+                  Hi! Ask me anything about my projects, skills, internships,
+                  education, certifications, or how to reach me.
                 </p>
 
                 <div className="space-y-2">
@@ -280,13 +310,23 @@ export function PortfolioChatbot() {
               >
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap",
+                    "max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed",
                     msg.role === "user"
-                      ? "bg-accent font-medium text-[#25282b]"
+                      ? "bg-accent font-medium text-[#25282b] whitespace-pre-wrap"
                       : "border border-border-subtle bg-surface text-ink"
                   )}
                 >
-                  {msg.content || (isLoading ? "Thinking..." : "")}
+                  {msg.role === "assistant" ? (
+                    msg.content ? (
+                      <FormattedReply text={msg.content} />
+                    ) : isLoading ? (
+                      "Thinking..."
+                    ) : (
+                      ""
+                    )
+                  ) : (
+                    msg.content
+                  )}
                 </div>
               </div>
             ))}

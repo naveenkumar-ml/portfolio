@@ -34,7 +34,7 @@ export function Certifications() {
       >
         <div className="w-full px-6 lg:px-20">
           <SectionHeading
-            index="07"
+            index="08"
             eyebrow="Certifications"
             title="Verified learning & internship credentials"
             description="Click View Certificate to inspect uploaded PDF or image credentials in an inline viewer."
@@ -60,10 +60,10 @@ export function Certifications() {
                     <h3 className="text-base font-semibold leading-snug text-ink">
                       {cert.title}
                     </h3>
-                    <p className="mt-2 text-sm font-semibold text-accent-ink">
+                    <p className="mt-2 text-base font-semibold text-accent-ink">
                       {cert.issuer}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-ink-muted">
+                    <p className="mt-1 font-mono text-sm text-ink-muted">
                       {cert.dateLabel}: {cert.dateValue}
                     </p>
                   </div>
@@ -72,7 +72,7 @@ export function Certifications() {
                     <button
                       type="button"
                       onClick={() => setSelected(cert)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>View Certificate</span>

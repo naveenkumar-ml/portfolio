@@ -78,6 +78,15 @@ export interface AchievementItem {
   summary: string;
 }
 
+export interface LearningItem {
+  id: string;
+  title: string;
+  category: string;
+  status: "current" | "future";
+  summary: string;
+  tags: string[];
+}
+
 export const SITE_CONFIG = {
   name: "Naveenkumar Adanapattu",
   shortName: "Naveenkumar",
@@ -88,8 +97,7 @@ export const SITE_CONFIG = {
   aboutBio:
     "I am an aspiring AI Engineer with a strong foundation in Python, Machine Learning, Generative AI, and Agentic AI. I have hands-on experience developing applications using LLMs, RAG architectures, LangGraph, and FastAPI. My interests include building intelligent systems, multi-agent workflows, repository-aware AI applications, and scalable backend services. I continuously explore emerging AI technologies and work on practical projects to strengthen my engineering skills.",
   resumePath: "/resume/Naveenkumar_Adanapattu_Resume.pdf",
-  // Set to true once you place the real PDF file in public/resume/Naveenkumar_Adanapattu_Resume.pdf
-  resumeAvailable: false,
+  resumeAvailable: true,
   seoTitle: "Naveenkumar Adanapattu — AI Engineer & Agentic AI Developer",
   seoDescription:
     "Portfolio of Naveenkumar Adanapattu, an AI Engineer based in Bangalore, India specializing in Generative AI, Retrieval-Augmented Generation (RAG), LangGraph, and full-stack AI applications.",
@@ -98,9 +106,8 @@ export const SITE_CONFIG = {
 } as const;
 
 export const SOCIAL_LINKS: SocialLinks = {
-  // Replace `null` with your actual URLs when ready (e.g., "https://github.com/username")
-  linkedin: null,
-  github: null,
+  linkedin: "https://www.linkedin.com/in/naveenkumar-adanapattu/",
+  github: "https://github.com/naveenkumar-ml",
   portfolio: null,
   email: "naveenkumaradanapattu@gmail.com",
   phone: "+91 9010708269",
@@ -261,8 +268,8 @@ export const PROJECTS: ProjectItem[] = [
         "Validates citations and records execution trace",
       ],
     },
-    githubUrl: null,
-    liveDemoUrl: null,
+    githubUrl: "https://github.com/naveenkumar-ml/Nebuela-GPT",
+    liveDemoUrl: "https://nebuela-gpt.vercel.app/",
     screenshotPath: null,
     highlights: [
       { label: "Orchestration", value: "11-Node LangGraph" },
@@ -320,8 +327,8 @@ export const PROJECTS: ProjectItem[] = [
         "Runs Python tests in isolated Docker before approval",
       ],
     },
-    githubUrl: null,
-    liveDemoUrl: null,
+    githubUrl: "https://github.com/naveenkumar-ml/Dev_AI_Agent_for_Github",
+    liveDemoUrl: "https://devpilot-ai-ecru.vercel.app/",
     screenshotPath: null,
     highlights: [
       { label: "Agents", value: "Supervisor + Specialists" },
@@ -375,7 +382,7 @@ export const PROJECTS: ProjectItem[] = [
         "Renders original vs annotated comparison in Streamlit",
       ],
     },
-    githubUrl: null,
+    githubUrl: "https://github.com/naveenkumar-ml/YOLO-Object-Detection",
     liveDemoUrl: null,
     screenshotPath: null,
     highlights: [
@@ -448,35 +455,34 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: "ms-ml",
-    title: "Introduction to Machine Learning Concepts",
-    issuer: "Microsoft Learn",
-    dateLabel: "Date",
-    dateValue: "July 21, 2026",
-    // Place your actual file in public/certificates/ and update path + fileType ("pdf" | "image")
-    fileUrl: null,
-    fileType: null,
-    credentialNote: "Certificate file pending upload in public/certificates/.",
-  },
-  {
     id: "sattva-powerbi",
     title: "Data Analyst – Power BI Internship Certificate",
     issuer: "Sattva Infotech",
-    dateLabel: "Date",
-    dateValue: "September 15, 2023",
-    fileUrl: null,
-    fileType: null,
-    credentialNote: "Certificate image pending upload in public/certificates/.",
+    dateLabel: "Duration",
+    dateValue: "August 01, 2023 – September 15, 2023",
+    fileUrl: "/certificates/sattva-data-analyst-powerbi.jpg",
+    fileType: "image",
+    credentialNote: "Intern ID: SIT-2023-0351",
   },
   {
     id: "sattva-python",
     title: "Python Full Stack Development Internship Certificate",
     issuer: "Sattva Infotech",
     dateLabel: "Duration",
-    dateValue: "January 2024 – May 2024",
-    fileUrl: null,
-    fileType: null,
-    credentialNote: "Certificate file pending upload in public/certificates/.",
+    dateValue: "January 29, 2024 – May 31, 2024",
+    fileUrl: "/certificates/sattva-python-fullstack.jpg",
+    fileType: "image",
+    credentialNote: "Intern ID: SIT-2024-1984",
+  },
+  {
+    id: "ms-ml",
+    title: "Introduction to Machine Learning Concepts",
+    issuer: "Microsoft Learn",
+    dateLabel: "Date",
+    dateValue: "July 21, 2026",
+    fileUrl: "/certificates/microsoft-ml-concepts.png",
+    fileType: "image",
+    credentialNote: "Microsoft Learn achievement certificate.",
   },
 ];
 
@@ -487,5 +493,89 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     category: "Technical Competition",
     summary:
       "Recognized for diagnosing and resolving Python bugs accurately under competitive time constraints.",
+  },
+];
+
+export const LEARNING_ROADMAP: LearningItem[] = [
+  {
+    id: "google-adk",
+    title: "Google ADK (Agent Development Kit)",
+    category: "Multi-Agent Framework",
+    status: "current",
+    summary:
+      "Building modular, tool-using AI agents and multi-agent pipelines using Google's Agent Development Kit with Gemini models.",
+    tags: ["Google ADK", "Gemini", "Agent Orchestration", "Tool Use"],
+  },
+  {
+    id: "autogen",
+    title: "AutoGen",
+    category: "Multi-Agent Framework",
+    status: "current",
+    summary:
+      "Exploring Microsoft AutoGen for conversational multi-agent collaboration, code execution loops, and human-in-the-loop workflows.",
+    tags: ["AutoGen", "Multi-Agent Chat", "Human-in-the-Loop"],
+  },
+  {
+    id: "crewai",
+    title: "CrewAI",
+    category: "Multi-Agent Framework",
+    status: "current",
+    summary:
+      "Designing role-based agent teams with structured tasks, delegation, memory, and sequential/hierarchical execution flows.",
+    tags: ["CrewAI", "Role-Based Agents", "Task Delegation"],
+  },
+  {
+    id: "mcp",
+    title: "Model Context Protocol (MCP)",
+    category: "Advanced AI Integration",
+    status: "future",
+    summary:
+      "Standardizing how AI agents securely connect to external tools, databases, repositories, and enterprise APIs.",
+    tags: ["MCP", "Tool Servers", "Secure Context"],
+  },
+  {
+    id: "llm-evals",
+    title: "LLM Evaluation & Observability",
+    category: "Quality & Reliability",
+    status: "future",
+    summary:
+      "Systematic RAG and agent evaluation, hallucination checks, automated regression suites, and production tracing.",
+    tags: ["Ragas", "LangSmith", "OpenTelemetry", "Evals"],
+  },
+  {
+    id: "graphrag",
+    title: "Advanced RAG & GraphRAG",
+    category: "Retrieval Architecture",
+    status: "future",
+    summary:
+      "Combining dense vector search, BM25 hybrid retrieval, reranking, and knowledge graphs for deeper multi-hop reasoning.",
+    tags: ["Hybrid Search", "Rerankers", "GraphRAG"],
+  },
+  {
+    id: "finetuning",
+    title: "Fine-Tuning & Model Adaptation",
+    category: "Applied ML",
+    status: "future",
+    summary:
+      "Adapting open-weight LLMs for domain-specific tasks using parameter-efficient fine-tuning and structured instruction datasets.",
+    tags: ["LoRA", "QLoRA", "PEFT", "Hugging Face"],
+  },
+  {
+    id: "guardrails",
+    title: "AI Safety, Security & Guardrails",
+    category: "Trustworthy AI",
+    status: "future",
+    summary:
+      "Defending LLM applications against prompt injection, data leakage, and unreliable outputs with validation layers.",
+    tags: ["Prompt Injection Defense", "Structured Outputs", "PII Redaction"],
+  },
+  {
+    id: "llmops",
+    title: "LLMOps & Scalable Inference",
+    category: "Production Engineering",
+    status: "future",
+    summary:
+      "Optimizing latency and cost with quantization, semantic caching, batching, and containerized model serving.",
+    tags: ["vLLM", "Quantization", "Semantic Caching", "CI/CD"],
   },
 ];

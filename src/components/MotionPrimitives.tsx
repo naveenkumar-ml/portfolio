@@ -127,7 +127,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+        <p className="mt-3 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
           {description}
         </p>
       ) : null}

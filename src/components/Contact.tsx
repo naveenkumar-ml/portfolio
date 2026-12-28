@@ -114,16 +114,18 @@ export function Contact() {
           {/* Left column: direct contact details */}
           <div className="lg:col-span-5">
             <SectionHeading
-              index="08"
+              index="09"
               eyebrow="Contact"
               title="Let's Connect and Build Something Meaningful"
               description="I'm interested in AI engineering opportunities, Generative AI projects, Agentic AI development, and collaboration on innovative technical solutions."
               className="mb-8"
             />
 
-            <Reveal delay={0.08} className="space-y-4 text-sm">
+            <Reveal delay={0.08} className="space-y-4 text-base">
               <a
-                href={`mailto:${SOCIAL_LINKS.email}`}
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SOCIAL_LINKS.email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center gap-3.5 rounded-lg border border-border-subtle bg-surface-elevated p-3.5 transition-colors hover:border-accent-border"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface text-accent">
@@ -187,7 +189,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium text-ink"
+                    className="mb-1.5 block text-sm font-medium text-ink"
                   >
                     Full Name
                   </label>
@@ -204,7 +206,7 @@ export function Contact() {
                       }
                     }}
                     placeholder="Your full name"
-                    className="w-full rounded-md border border-border-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                    className="w-full rounded-md border border-border-strong bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
                   />
                   {errors.name && (
                     <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -216,7 +218,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-medium text-ink"
+                    className="mb-1.5 block text-sm font-medium text-ink"
                   >
                     Email
                   </label>
@@ -233,7 +235,7 @@ export function Contact() {
                       }
                     }}
                     placeholder="you@example.com"
-                    className="w-full rounded-md border border-border-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                    className="w-full rounded-md border border-border-strong bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -246,7 +248,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-xs font-medium text-ink"
+                  className="mb-1.5 block text-sm font-medium text-ink"
                 >
                   Subject
                 </label>
@@ -263,7 +265,7 @@ export function Contact() {
                     }
                   }}
                   placeholder="AI Engineering Opportunity / Collaboration"
-                  className="w-full rounded-md border border-border-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                  className="w-full rounded-md border border-border-strong bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
                 />
                 {errors.subject && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -275,7 +277,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-medium text-ink"
+                  className="mb-1.5 block text-sm font-medium text-ink"
                 >
                   Message
                 </label>
@@ -292,7 +294,7 @@ export function Contact() {
                     }
                   }}
                   placeholder="Tell me about the role, project, or collaboration..."
-                  className="w-full resize-y rounded-md border border-border-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                  className="w-full resize-y rounded-md border border-border-strong bg-canvas px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -320,16 +322,18 @@ export function Contact() {
                   <span>
                     {feedback}{" "}
                     <a
-                      href={`mailto:${SOCIAL_LINKS.email}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SOCIAL_LINKS.email)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="font-semibold underline underline-offset-2"
                     >
-                      Send via email client
+                      Open in Gmail
                     </a>
                   </span>
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
                   disabled={status === "submitting"}
@@ -347,10 +351,6 @@ export function Contact() {
                     </>
                   )}
                 </button>
-
-                <span className="font-mono text-[11px] text-ink-muted">
-                  Real delivery via /api/contact (Resend)
-                </span>
               </div>
             </form>
           </Reveal>
